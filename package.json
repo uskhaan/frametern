@@ -1,0 +1,36 @@
+{
+  "name": "vision-camera-onnx-detection",
+  "version": "0.1.0-alpha.0",
+  "description": "Run YOLO-style ONNX detectors on VisionCamera v4 frames with explicit image geometry.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "core.js",
+    "index.d.ts",
+    "example.jsx",
+    "transport.js"
+  ],
+  "keywords": [
+    "react-native",
+    "onnx",
+    "vision-camera",
+    "object-detection"
+  ],
+  "peerDependencies": {
+    "onnxruntime-react-native": "^1.20.0",
+    "react": ">=18",
+    "react-native": ">=0.74 <1",
+    "react-native-vision-camera": "^4.0.0",
+    "react-native-worklets-core": "^1.5.0",
+    "vision-camera-resize-plugin": "^3.0.0"
+  },
+  "scripts": {
+    "test": "node --test test.cjs",
+    "prepack": "npm test"
+  },
+  "dependencies": {
+    "base64-js": "^1.5.1"
+  }
+}
