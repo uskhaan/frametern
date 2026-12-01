@@ -1,12 +1,12 @@
-# vision-camera-onnx-detection
+# FrameTern
 
-Bring a local ONNX object detector to a React Native VisionCamera v4 preview. The hook samples a square center crop, runs ONNX Runtime and returns boxes, class scores, frame timestamps and inference timings. This experimental alpha has host-side tests. A host ONNX Runtime smoke test recognized a bus and three people in the Ultralytics bus sample with the linked FP32 model. Physical-device compatibility and sustained recording performance are unverified.
+Run your ONNX object detector on a live React Native camera and draw boxes aligned with the preview. The hook samples a square center crop, runs ONNX Runtime and returns boxes, class scores, frame timestamps and inference timings. This experimental alpha has host-side tests. A host ONNX Runtime smoke test recognized a bus and three people in the Ultralytics bus sample with the linked FP32 model. Physical-device compatibility and sustained recording performance are unverified.
 
 ## Install
 
 In a native React Native app with VisionCamera v4:
 
-    npm install vision-camera-onnx-detection@alpha onnxruntime-react-native@1 react-native-vision-camera@4 vision-camera-resize-plugin@3 react-native-worklets-core@1
+    npm install frametern@alpha onnxruntime-react-native@1 react-native-vision-camera@4 vision-camera-resize-plugin@3 react-native-worklets-core@1
 
 Enable the react-native-worklets-core/plugin Babel plugin, configure camera permissions, install iOS pods, and rebuild the native app. Use a native development build. [VisionCamera v4 setup](https://visioncamera4.margelo.com/docs/guides)
 
@@ -20,7 +20,7 @@ Supply a readable local filesystem path, the input side and the ordered labels. 
     const result = await detector.detect(rgbBytes);
     await detector.close();
 
-Import the functions from vision-camera-onnx-detection. detect accepts interleaved RGB bytes for a pre-cropped square. It returns null while a run is busy. close waits for the active run before releasing the session.
+Import the functions from `frametern`. detect accepts interleaved RGB bytes for a pre-cropped square. It returns null while a run is busy. close waits for the active run before releasing the session.
 
 ## Live camera
 

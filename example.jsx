@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {Text, View} from 'react-native';
 import {Camera, useCameraDevice, useCameraPermission} from 'react-native-vision-camera';
-import {loadDetector, projectBox, useDetectorFrames} from 'vision-camera-onnx-detection';
+import {loadDetector, projectBox, useDetectorFrames} from 'frametern';
 
 // Pass a stable labels array in training order and a local, readable model path.
 // rotation is the clockwise angle from raw sensor pixels to your displayed preview.
