@@ -1,5 +1,7 @@
 # FrameTern
 
+![FrameTern wordmark beside a flying Arctic tern framed by detection brackets](https://raw.githubusercontent.com/uskhaan/frametern/main/assets/brand/frametern-banner.png)
+
 Run your ONNX object detector on a live React Native camera and draw boxes aligned with the preview. The hook samples a square center crop, runs ONNX Runtime and returns boxes, class scores, frame timestamps and inference timings. This experimental alpha has host-side tests. A host ONNX Runtime smoke test recognized a bus and three people in the Ultralytics bus sample with the linked FP32 model. Physical-device compatibility and sustained recording performance are unverified.
 
 ## Install
