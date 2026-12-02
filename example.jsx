@@ -5,7 +5,7 @@ import {loadDetector, projectBox, useDetectorFrames} from 'frametern';
 
 // Pass a stable labels array in training order and a local, readable model path.
 // rotation is the clockwise angle from raw sensor pixels to your displayed preview.
-export function DetectorCamera({modelPath, labels, side = 640, rotation, active = true}) {
+export function DetectorCamera({modelPath, labels, side = 640, rotation, mirror = false, active = true}) {
   const device = useCameraDevice('back');
   const {hasPermission, requestPermission} = useCameraPermission();
   const [detector, setDetector] = useState(null);
@@ -32,7 +32,7 @@ export function DetectorCamera({modelPath, labels, side = 640, rotation, active 
     <Camera style={{flex: 1}} device={device} isActive={active} resizeMode="cover"
       frameProcessor={frameProcessor} pixelFormat="yuv" />
     {size && result?.boxes.map((box, i) => {
-      const b = projectBox(box, result.frame, size, rotation);
+      const b = projectBox(box, result.frame, size, rotation, mirror);
       return <View pointerEvents="none" key={i} style={{position: 'absolute', left: b.x,
         top: b.y, width: b.width, height: b.height, borderWidth: 2, borderColor: 'lime'}}>
         <Text style={{color: 'white', backgroundColor: 'black'}}>{box.label}</Text>
