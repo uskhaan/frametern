@@ -98,3 +98,7 @@ Host-side tests cover decoding, geometry, RGB conversion and payload encoding. T
 Run npm test for geometry, input conversion and decoding checks. Run npm pack to build the same distributable used for publication. For pre-release device evaluation, install the tarball in a native app, run the example on each platform, verify alignment at the screen edges after rotation and compare recording with inference enabled and disabled.
 
 To repeat the real-model smoke test from a source checkout, install onnxruntime-web and jpeg-js in a separate tools directory. Set NODE_PATH to its node_modules and run node scripts/check-model.cjs /path/to/yolov8n_fp32.onnx /path/to/bus.jpg with the public [YOLOv8n FP32 export](https://huggingface.co/mmoz-root/kernelvision) and the [bus photo](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/assets/bus.jpg). The check expects COCO class IDs 5 and 0.
+
+## Contribute
+
+Run the [native example app](./example/README.md) against your local checkout. The [contributor guide](./CONTRIBUTING.md) covers bug reports, pull requests, verification and npm releases.
