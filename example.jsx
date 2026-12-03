@@ -3,8 +3,11 @@ import {Text, View} from 'react-native';
 import {Camera, useCameraDevice, useCameraPermission} from 'react-native-vision-camera';
 import {loadDetector, projectBox, useDetectorFrames} from 'frametern';
 
-// Pass a stable labels array in training order and a local, readable model path.
-// rotation is the clockwise angle from raw sensor pixels to your displayed preview.
+// Consumer app responsibilities:
+// - modelPath must be an absolute path to a readable local ONNX file.
+// - labels must be stable between renders and in the model's training order.
+// - configure the Worklets Core Babel plugin and native camera permissions in the app.
+// rotation is the clockwise angle from raw sensor pixels to the displayed preview.
 export function DetectorCamera({modelPath, labels, side = 640, rotation, mirror = false, active = true}) {
   const device = useCameraDevice('back');
   const {hasPermission, requestPermission} = useCameraPermission();

@@ -1,9 +1,8 @@
 'use strict';
 const React = require('react');
 const {toByteArray} = require('base64-js');
-const {encodePixels} = require('./transport');
 const {InferenceSession, Tensor} = require('onnxruntime-react-native');
-const {useFrameProcessor, runAtTargetFps} = require('react-native-vision-camera');
+const {useFrameProcessor} = require('react-native-vision-camera');
 const {Worklets, useRunOnJS} = require('react-native-worklets-core');
 const {useResizePlugin} = require('vision-camera-resize-plugin');
 const {prepare, decode, projectBox} = require('./core');
@@ -47,6 +46,7 @@ async function loadDetector(uri, {side, labels, confidence = 0.5, iouThreshold =
 function useDetectorFrames(detector, onResult, onError, fps = 3) {
   const {resize} = useResizePlugin();
   const busy = React.useMemo(() => Worklets.createSharedValue(false), [detector]);
+  const lastSample = React.useMemo(() => Worklets.createSharedValue(0), [detector]);
   const enabled = React.useRef(null);
   React.useLayoutEffect(() => {
     enabled.current = detector;
@@ -65,18 +65,33 @@ function useDetectorFrames(detector, onResult, onError, fps = 3) {
   return useFrameProcessor(frame => {
     'worklet';
     if (!side || busy.value) return;
-    runAtTargetFps(fps, () => {
-      'worklet';
-      const length = Math.min(frame.width, frame.height);
-      const crop = {x: Math.floor((frame.width - length) / 2), y: Math.floor((frame.height - length) / 2),
-        width: length, height: length};
-      const pixels = resize(frame, {crop, scale: {width: side, height: side}, pixelFormat: 'rgb', dataType: 'uint8'});
-      const payload = encodePixels(pixels);
-      busy.value = true;
-      deliver(payload, {width: frame.width, height: frame.height, timestamp: frame.timestamp,
-        orientation: frame.orientation, isMirrored: frame.isMirrored});
-    });
-  }, [side, busy, fps, resize, deliver]);
+    const now = Date.now();
+    const interval = 1000 / fps;
+    if (now - lastSample.value < interval) return;
+    lastSample.value = now;
+
+    const length = Math.min(frame.width, frame.height);
+    const crop = {x: Math.floor((frame.width - length) / 2), y: Math.floor((frame.height - length) / 2),
+      width: length, height: length};
+    const pixels = resize(frame, {crop, scale: {width: side, height: side}, pixelFormat: 'rgb', dataType: 'uint8'});
+    // Keep this encoder inside the frame processor: package modules under node_modules
+    // may not be transformed into Worklets, even when they contain a worklet directive.
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    const chunks = [];
+    let chunk = '';
+    for (let i = 0; i < pixels.length; i += 3) {
+      const word = (pixels[i] << 16) | ((pixels[i + 1] || 0) << 8) | (pixels[i + 2] || 0);
+      chunk += alphabet[(word >>> 18) & 63] + alphabet[(word >>> 12) & 63] +
+        (i + 1 < pixels.length ? alphabet[(word >>> 6) & 63] : '=') +
+        (i + 2 < pixels.length ? alphabet[word & 63] : '=');
+      if (chunk.length >= 8192) { chunks.push(chunk); chunk = ''; }
+    }
+    chunks.push(chunk);
+    const payload = chunks.join('');
+    busy.value = true;
+    deliver(payload, {width: frame.width, height: frame.height, timestamp: frame.timestamp,
+      orientation: frame.orientation, isMirrored: frame.isMirrored});
+  }, [side, busy, lastSample, fps, resize, deliver]);
 }
 
 module.exports = {loadDetector, useDetectorFrames, projectBox};

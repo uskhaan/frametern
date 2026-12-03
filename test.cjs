@@ -29,10 +29,22 @@ test('undoes square crop, rotates and mirrors for a cover preview', () => {
     {x:0,y:100,width:50,height:100});
   assert.deepEqual(projectBox(box,frame,{width:200,height:200}),{x:0,y:0,width:100,height:50});
 });
-test('camera payload survives chunk boundaries and padding', () => {
+test('pixel encoding handles empty input', () => {
   const {encodePixels} = require('./transport');
-  for (const n of [0,1,2,3,6143,6144,6145,25001]) {
-    const bytes=Uint8Array.from({length:n},(_,i)=>i%256);
-    assert.equal(encodePixels(bytes),Buffer.from(bytes).toString('base64'));
+  assert.equal(encodePixels(new Uint8Array(0)), '');
+});
+test('pixel encoding applies base64 padding for one- and two-byte tails', () => {
+  const {encodePixels} = require('./transport');
+  for (const bytes of [Uint8Array.of(0), Uint8Array.of(0, 1), Uint8Array.of(0, 1, 2)]) {
+    assert.equal(encodePixels(bytes), Buffer.from(bytes).toString('base64'));
+  }
+  assert.equal(encodePixels(Uint8Array.of(0)), 'AA==');
+  assert.equal(encodePixels(Uint8Array.of(0, 1)), 'AAE=');
+});
+test('pixel encoding remains valid across bounded chunk boundaries', () => {
+  const {encodePixels} = require('./transport');
+  for (const n of [6143, 6144, 6145, 25001]) {
+    const bytes = Uint8Array.from({length: n}, (_, i) => i % 256);
+    assert.equal(encodePixels(bytes), Buffer.from(bytes).toString('base64'));
   }
 });
