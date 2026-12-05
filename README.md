@@ -9,7 +9,7 @@ FrameTern runs a caller-supplied ONNX object detector on frames from a React Nat
 ## Install in a native React Native app
 
 ```sh
-npm install frametern@alpha onnxruntime-react-native@^1.20.0 react-native-vision-camera@^4 react-native-worklets-core@^1.5.0 vision-camera-resize-plugin@^3
+npm install frametern onnxruntime-react-native@^1.20.0 react-native-vision-camera@^4 react-native-worklets-core@^1.5.0 vision-camera-resize-plugin@^3
 ```
 
 These are native dependencies. Install the iOS pods and rebuild the native app after adding them. Expo Go does not include these native modules; use a development build that includes them if the app is based on Expo.

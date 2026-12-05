@@ -21,11 +21,11 @@ Search the issues for your symptom. Include versions and reproducible steps in a
 4. Open a PR with the issue number, verification steps and known limitations. A second maintainer reviews it. Merge after the required checks and approval.
 5. Close the issue on merge with a closing keyword such as `Fixes #123`. Add the released version to the issue when it becomes available.
 
-## Publish an alpha
+## Publish a release
 
 A maintainer with npm publishing rights does the release. GitHub collaborator access and npm publishing access are managed separately.
 
-1. Open a release PR updating `version` in the root package.json. Refresh the example lockfile if it records the root package version. List user-facing changes and test results in the PR.
+1. Open a release PR updating `version` in the root package manifest and lockfile. Refresh the example lockfile's local FrameTern version. List user-facing changes and test results in the PR.
 2. After merge, check out the merged commit on a clean main branch. Run `npm test`, `npm pack` and inspect the tarball with `tar -tzf <tarball>`. Confirm the intended README and example are present and the package contains no model weights.
-3. Run `npm whoami`, then `npm publish ./<tarball> --access public --tag alpha`. Complete npm's account challenge in your own browser.
-4. Check `npm view frametern@alpha version` and install the exact version in a fresh consumer app. Tag the verified source commit `v<version>` and publish GitHub release notes linking the fixed issues.
+3. Run `npm whoami`, then `npm publish ./<tarball> --access public --tag latest`. Complete npm's account challenge in your own browser.
+4. Check `npm view frametern@latest version` and install the exact version in a fresh consumer app. Tag the verified source commit `v<version>` and publish GitHub release notes linking the fixed issues.
