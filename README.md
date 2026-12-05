@@ -35,7 +35,7 @@ A raw YOLOv8-style detection export fits this layout. Exports with a separate ob
 
 ## Camera usage
 
-The package includes [example.jsx](./example.jsx) as a component example to copy or adapt in your app. It requests camera permission, loads and closes the supplied model session, and draws detection boxes. It does not configure native app permissions, install native dependencies, or supply a model.
+The package includes [example.jsx](https://github.com/uskhaan/frametern/blob/main/example.jsx) as a component example to copy or adapt in your app. It requests camera permission, loads and closes the supplied model session, and draws detection boxes. It does not configure native app permissions, install native dependencies, or supply a model.
 
 ```jsx
 import React from 'react';
@@ -108,4 +108,4 @@ To repeat the real-model smoke test from a source checkout, install onnxruntime-
 
 ## Contribute
 
-Run the [native example app](./example/README.md) against your local checkout. The [contributor guide](./CONTRIBUTING.md) covers bug reports, pull requests, verification and npm releases.
+Run the [native example app](https://github.com/uskhaan/frametern/blob/main/example/README.md) against your local checkout. The [contributor guide](https://github.com/uskhaan/frametern/blob/main/CONTRIBUTING.md) covers bug reports, pull requests, verification and npm releases.
