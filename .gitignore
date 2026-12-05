@@ -1,3 +1,8 @@
 node_modules/
 *.tgz
 verification/
+example/android/
+example/ios/
+example/.expo/
+*.onnx
+*.onnx.data

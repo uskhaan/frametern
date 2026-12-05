@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem using FrameTern.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include FrameTern version or commit, phone, OS, React Native, VisionCamera, worklets, resize plugin and ONNX Runtime versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include input and output tensor shapes, input side and class count for model-related bugs. A public fixture or synthetic example is sufficient. Keep private models and footage on your device.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior
+      description: Include the first relevant error. For overlay problems, include crop, rotation and mirror settings.
+    validations:
+      required: true

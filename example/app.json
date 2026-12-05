@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "FrameTern Example",
+    "slug": "frametern-example",
+    "ios": {"bundleIdentifier": "dev.frametern.example"},
+    "android": {"package": "dev.frametern.example"},
+    "plugins": [["react-native-vision-camera", {"cameraPermissionText": "Allow FrameTern Example to detect objects using your camera."}], "expo-document-picker"]
+  }
+}
