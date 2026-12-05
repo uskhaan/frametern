@@ -104,4 +104,8 @@ The 16 KB page-alignment warning concerns packaged native `.so` libraries, not F
 
 Run `npm test` for host-side decoding, geometry, RGB conversion, and payload encoding checks. Run `npm pack --dry-run` to inspect the package contents. The optional real-model smoke check needs separately obtained `onnxruntime-web`, `jpeg-js`, an ONNX model, and an image; it is not part of the normal test suite. No physical-device performance or Android/iOS compatibility claim is made by these host-side checks.
 
-To repeat the smoke check from a source checkout, install `onnxruntime-web` and `jpeg-js` in a separate tools directory, set `NODE_PATH` to its `node_modules`, then run `node scripts/check-model.cjs /path/to/yolov8n_fp32.onnx /path/to/bus.jpg`. It expects COCO class IDs 5 and 0.
+To repeat the real-model smoke test from a source checkout, install onnxruntime-web and jpeg-js in a separate tools directory. Set NODE_PATH to its node_modules and run node scripts/check-model.cjs /path/to/yolov8n_fp32.onnx /path/to/bus.jpg with the public [YOLOv8n FP32 export](https://huggingface.co/mmoz-root/kernelvision) and the [bus photo](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/assets/bus.jpg). The check expects COCO class IDs 5 and 0.
+
+## Contribute
+
+Run the [native example app](./example/README.md) against your local checkout. The [contributor guide](./CONTRIBUTING.md) covers bug reports, pull requests, verification and npm releases.
