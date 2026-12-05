@@ -1,6 +1,6 @@
 {
   "name": "frametern",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run YOLO-style ONNX detectors on VisionCamera v4 frames with explicit image geometry.",
   "main": "index.js",
   "types": "index.d.ts",
